@@ -1,0 +1,43 @@
+header:
+  version: 20
+
+machine: qemux86-64
+distro: poky
+target: core-image-minimal
+
+local_conf_header:
+  cip_kernel: |
+    PREFERRED_PROVIDER_virtual/kernel:forcevariable = "linux-yocto-cip"
+    PREFERRED_VERSION_linux-yocto-cip = "6.12.%"
+
+env:
+  DL_DIR:
+  SSTATE_DIR:
+
+repos:
+  meta-cip-kernel:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: master
+    layers:
+      .: disabled
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    branch: master
+    layers:
+      meta:
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: master
+    layers:
+      meta-yocto-bsp:
+      meta-poky:
+
+  yocto-docs:
+    url: https://git.yoctoproject.org/yocto-docs
+    branch: master
+    layers:
+      .: disabled

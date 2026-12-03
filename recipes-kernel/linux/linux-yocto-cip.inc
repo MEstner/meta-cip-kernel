@@ -14,8 +14,11 @@ SRC_URI += "git://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git;bran
             git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=${LINUX_CIP_KMETA_BRANCH};destsuffix=${KMETA};protocol=https \
             "
 
-LINUX_CIP_KMETA_BRANCH = "yocto-${PV}"
-LINUX_VERSION_EXTENSION:append = " -${LINUX_CIP_RELEASE}"
+KMETA = "kernel-meta"
+PV = "${LINUX_VERSION}"
+LINUX_CIP_SERIES = "${@oe.utils.trim_version(d.getVar('LINUX_VERSION'), 2)}"
+LINUX_CIP_KMETA_BRANCH = "yocto-${LINUX_CIP_SERIES}"
+LINUX_VERSION_EXTENSION:append = "-${LINUX_CIP_RELEASE}"
 
 SRC_URI:append:qemux86-64 = " file://qemu-x86_64-amdgpu.cfg"
 
